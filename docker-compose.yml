@@ -1,0 +1,22 @@
+# Sobe o Controle de Bolacha.
+#   docker compose up -d --build
+# Abra http://localhost:8090 (no primeiro acesso ele pede para criar o administrador).
+# Configuração opcional no arquivo .env (copie de .env.example).
+
+name: controle-bolacha
+
+services:
+  app:
+    build: { context: ., target: app }
+    image: controle-bolacha:latest
+    restart: unless-stopped
+    environment:
+      COOKIE_SEGURO: ${COOKIE_SEGURO:-false}
+      SESSAO_SEGREDO: ${SESSAO_SEGREDO:-}
+    # sem IP na frente: publica em IPv4 e IPv6 (o portproxy do Windows encaminha para ::1)
+    ports: ["${BOLACHA_PORTA:-8090}:8090"]
+    volumes:
+      - dados:/dados
+
+volumes:
+  dados:

@@ -1,0 +1,11 @@
+node_modules/
+dados/
+.env
+*.db
+*.db-wal
+*.db-shm
+*.log
+subir-*.log
+subir.log
+liberar-rede.log
+enderecos.txt

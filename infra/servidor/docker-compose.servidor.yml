@@ -1,0 +1,10 @@
+# Ajustes só do servidor, somados ao docker-compose.yml:
+#   docker compose -f docker-compose.yml -f infra/servidor/docker-compose.servidor.yml up -d
+# (os scripts desta pasta já usam os dois arquivos)
+#
+# Os backups vão para uma pasta do próprio servidor, fora do Docker.
+
+services:
+  app:
+    volumes:
+      - /var/backups/controle-bolacha:/backups

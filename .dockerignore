@@ -1,0 +1,7 @@
+node_modules
+dados
+.git
+.env
+*.db
+*.db-*
+*.log

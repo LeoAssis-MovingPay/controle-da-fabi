@@ -1,0 +1,11 @@
+[Unit]
+Description=Controle de Bolacha - atualiza a partir da main do GitHub
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/controle-bolacha
+ExecStart=/opt/controle-bolacha/infra/servidor/atualizar.sh
+TimeoutStartSec=20min

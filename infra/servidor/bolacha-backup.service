@@ -1,0 +1,9 @@
+[Unit]
+Description=Controle de Bolacha - backup do banco
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/controle-bolacha
+ExecStart=/opt/controle-bolacha/infra/servidor/backup.sh
